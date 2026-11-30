@@ -1,12 +1,19 @@
 # sheep-get
 
+[![release](https://img.shields.io/github/v/release/yu-echo/sheep-get?label=release)](https://github.com/yu-echo/sheep-get/releases)
+[![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078d4)](#)
+[![node](https://img.shields.io/badge/Node-22%20built--in-339933)](https://nodejs.org/)
+
 从微信 PC 版小游戏取出《羊了个羊》当前牌局 → 求解 → **自动点击通关**，或只给可点顺序做 3D/平面回放。
 
 不抓包、不装证书、不改系统代理、不写进程内存。
 
-## 成品：羊羊一键过关.exe
+![界面](docs/gui.png)
 
-`pkg/release/羊羊一键过关.exe` —— 单文件，双击即用，内嵌全部运行时（Node 22 + 调试器 + 求解器 + 脚本）。
+## 下载
+
+去 [Releases](https://github.com/yu-echo/sheep-get/releases) 下 `羊羊一键过关.exe` —— 单文件 100MB，双击即用，
+内嵌全部运行时（Node 22 + 调试器 + 求解器 + 脚本），**不需要本机装 Node.js**，也不需要额外下载任何组件。
 
 第一次启动解包到 **exe 同级的 `sheep-get\<版本号>\`**（约 240MB，只做一次）。**不需要本机装 Node.js**。
 如果 exe 放在只读目录（Program Files 等），会自动改放 `%LOCALAPPDATA%\sheep-get\<版本号>\`，日志里会写一行。
@@ -96,3 +103,38 @@ WMPF 的 webview 顶部有 44px 宿主区域，CDP 的 Input 坐标是宿主窗�
 求解器、回放页来自 [`sheepscope`](https://github.com/linguo2625469/sheepscope)（克隆到 `../sheepscope`）。
 调试器是 [`evi0s/WMPFDebugger`](https://github.com/evi0s/WMPFDebugger)（GPLv2，克隆到 `../WMPFDebugger`）。
 方案与限制见 `docs/方案.md`。
+
+## 自己打一个
+
+```bash
+# 1. 准备依赖（两个第三方仓放同级目录）
+git clone https://github.com/linguo2625469/sheepscope   ../sheepscope
+git clone https://github.com/evi0s/WMPFDebugger         ../WMPFDebugger
+cd ../WMPFDebugger && npm i
+
+# 2. 组装 payload（含自己要塞进去的 node.exe）
+cp /path/to/node.exe pkg/payload/node/node.exe
+node pkg/build-payload.mjs
+
+# 3. 打 zip → 编译单文件
+cd pkg && go run ./mkzip
+cd gui && go build -tags embed -ldflags "-s -w -H windowsgui" -o ../release/羊羊一键过关.exe .
+
+# 4. 校验（内嵌 zip 逐字节 + 脚本 sha256 + 关键断言）
+node dev/verify-exe.mjs
+```
+
+## 许可
+
+本仓库自有代码见 [LICENSE](LICENSE)（MIT）。
+
+打出来的 exe 里内嵌了这些第三方组件，**分发 exe 等于一并分发它们**：
+
+| 组件 | 许可 | 说明 |
+|---|---|---|
+| [WMPFDebugger](https://github.com/evi0s/WMPFDebugger) | GPLv2 | 未修改，源码见上方链接 |
+| [sheepscope](https://github.com/linguo2625469/sheepscope) | 见上游 | 求解器与回放页 |
+| Node.js | MIT | 官方 Windows 构建，未修改 |
+
+仅供学习交流。游戏规则与数据归《羊了个羊》运营方所有，本项目不修改游戏客户端、不伪造请求。
+
