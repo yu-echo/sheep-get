@@ -1,0 +1,10 @@
+import { connect, findGameContext, snapshot, partition, clearPopups } from '../game.mjs';
+const { rpc, close } = await connect();
+const ctx = await findGameContext(rpc, { timeoutMs: 6000, attMs: 600 });
+const ok = await clearPopups(rpc, ctx, { dx: 0, dy: 0 }, (m) => console.log('  ' + m));
+console.log('clearPopups ->', ok);
+await new Promise((r) => setTimeout(r, 1200));
+const s = await snapshot(rpc, ctx);
+const p = partition(s);
+console.log(`after: isGameOver=${s.isGameOver} gameIsStop=${s.gameIsStop} rest=${s.restCount} 棋盘=${p.onBoard.length} 卡槽=${p.inSlot.length}`);
+close();

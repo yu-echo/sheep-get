@@ -1,0 +1,13 @@
+* text=auto
+
+# .bat 必须是 CRLF，否则 cmd 只跑得动前半段（闪退 + 改坏环境）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.txt text eol=crlf
+
+*.mjs text eol=lf
+*.js  text eol=lf
+*.go  text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
+*.py  text eol=lf

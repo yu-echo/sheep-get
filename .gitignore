@@ -1,0 +1,32 @@
+# 构建产物：体积大、可由源码 + 第三方依赖重新生成，不进仓库
+pkg/payload/
+pkg/dev/
+pkg/gui/payload.zip
+pkg/release/*.exe
+pkg/release/*.rar
+pkg/release/sheep-get/
+pkg/*.exe
+pkg/shot/
+pkg/live.png
+pkg/shot-new.png
+*.exe
+
+# 运行期产物
+work/
+dev/work/
+logs/
+*.log
+
+# 探针 / 截图 / 现场存档（一次性调试材料）
+dev/_*
+dev/*.png
+dev/*.json
+dev/*.log
+screenshot-win.png
+shot-*.png
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
