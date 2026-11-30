@@ -12,8 +12,11 @@
 
 ## 下载
 
-去 [Releases](https://github.com/yu-echo/sheep-get/releases) 下 `羊羊一键过关.exe` —— 单文件 100MB，双击即用，
+去 [Releases](https://github.com/yu-echo/sheep-get/releases) 下 `sheep-get-v1.0.0.exe` —— 单文件 100MB，双击即用，
 内嵌全部运行时（Node 22 + 调试器 + 求解器 + 脚本），**不需要本机装 Node.js**，也不需要额外下载任何组件。
+
+> 文件名是英文的，下下来随便改成什么都行（比如「羊羊一键过关」）—— GitHub 附件名不认中文。
+> 校验：`sha256 = d46a2d58 20a67ca9 5a9b4121 81a7ee99 8d6a474f eee51e8d 77e4c2d0 7f914ad8`
 
 第一次启动解包到 **exe 同级的 `sheep-get\<版本号>\`**（约 240MB，只做一次）。**不需要本机装 Node.js**。
 如果 exe 放在只读目录（Program Files 等），会自动改放 `%LOCALAPPDATA%\sheep-get\<版本号>\`，日志里会写一行。
